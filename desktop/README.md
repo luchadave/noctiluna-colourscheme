@@ -246,7 +246,7 @@ To regenerate the Kvantum theme:
 python3 scripts/generate-kvantum.py
 ```
 
-The Kvantum generator requires the upstream KvFlatRed theme.
+The Kvantum generator uses the bundled upstream KvFlatRed source in `desktop/kvantum/upstream/KvFlatRed/`. No system installation of Kvantum is required to regenerate the artwork.
 
 Both generators use the Noctiluna colour definitions in palette/noctiluna.json.
 

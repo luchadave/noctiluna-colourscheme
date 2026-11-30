@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = Path("/usr/share/Kvantum/KvFlatRed")
+SOURCE = ROOT / "desktop/kvantum/upstream/KvFlatRed"
 OUTPUT = ROOT / "desktop/kvantum/Noctiluna"
 
 palette = json.loads(

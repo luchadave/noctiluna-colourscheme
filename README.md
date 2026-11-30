@@ -175,7 +175,7 @@ python3 scripts/generate-icons.py
 python3 scripts/generate-kvantum.py
 ```
 
-The Kvantum generator requires the upstream KvFlatRed theme to be available on the system.
+The Kvantum generator uses the bundled upstream KvFlatRed source in `desktop/kvantum/upstream/KvFlatRed/`. No system installation of Kvantum is required to regenerate the artwork.
 
 ## Design philosophy
 
