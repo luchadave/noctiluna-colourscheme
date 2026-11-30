@@ -2,7 +2,13 @@
 
 A dark colour scheme with deep charcoal backgrounds, soft neutral foregrounds, and vibrant pink, purple and cyan accents.
 
-Designed for a consistent appearance across Linux terminals, editors and desktop applications.
+Designed for a consistent appearance across Linux desktops, terminals, editors, browsers and applications.
+
+Noctiluna includes a desktop theme and outline icon collection built around the same colour palette.
+
+## Desktop preview
+
+![Noctiluna desktop running on Fedora Linux with Labwc](screenshots/desktop-overview.png)
 
 ## Colour palette
 
@@ -20,6 +26,61 @@ Designed for a consistent appearance across Linux terminals, editors and desktop
 | White | `#ffffff` | Bright foreground |
 
 The extended palette contains additional pink, rose, purple, cyan, green, lime, yellow, orange and neutral shades.
+
+## Desktop theme
+
+Developed and tested on Fedora Linux with Labwc, Noctiluna brings its colour palette to GTK and Qt applications, window decorations and system icons.
+
+### Components
+
+| Component | Theme directory |
+|---|---|
+| GTK3 | `desktop/gtk-3.0/` |
+| GTK4 | `desktop/gtk-4.0/` |
+| Qt5ct | `desktop/qt5ct/` |
+| Qt6ct | `desktop/qt6ct/` |
+| Kvantum | `desktop/kvantum/Noctiluna/` |
+| Labwc / Openbox decorations | `desktop/labwc/openbox-3/` |
+| Icon theme | `desktop/icons/` |
+
+### Icon theme
+
+Noctiluna contains 613 SVG files, including original artwork, symbolic variants and compatibility aliases.
+
+| Category | SVG files |
+|---|---:|
+| Applications | 68 |
+| Actions and navigation | 94 |
+| Devices and peripherals | 42 |
+| File and MIME types | 237 |
+| Folders and places | 32 |
+| System status | 140 |
+| **Total** | **613** |
+
+The collection includes:
+
+- Coloured outline application icons
+- Monochrome navigation and toolbar icons
+- Personalised folder artwork
+- Microsoft Office and LibreOffice document icons
+- Source code and configuration file icons
+- Multimedia, audiobook and e-book icons
+- Storage, peripheral and connectivity icons
+- Battery, volume and system status icons
+
+Papirus-Dark and hicolor provide fallback artwork for icons not included in Noctiluna.
+
+### Installation
+
+See the [desktop installation guide](desktop/README.md) for installation and configuration instructions.
+
+### Compatibility
+
+Noctiluna has been tested on Fedora Linux with Labwc, PCManFM-Qt, Fuzzel, GTK3, GTK4, Qt5ct, Qt6ct and Kvantum.
+
+Applications using bundled artwork, custom drawing engines or libadwaita may not fully follow the desktop theme.
+
+Other desktop environments and Linux distributions have not been comprehensively tested.
 
 ## Terminal themes
 
@@ -54,6 +115,7 @@ Create the directory if necessary. Open XFCE4 Terminal Preferences, select Color
 | Application | Theme file |
 |---|---|
 | Sublime Text | `editors/sublime-text/Noctiluna.sublime-color-scheme` |
+| Qt5ct | `desktop/qt5ct/noctiluna.conf` |
 | Qt6ct | `desktop/qt6ct/noctiluna.conf` |
 | Ghostwriter | `desktop/ghostwriter/Noctiluna-Ghostwriter.json` |
 | Fluux Messenger | `desktop/fluux/Noctiluna.json` |
@@ -86,13 +148,34 @@ The Firefox theme is provided as a WebExtension. It can be loaded temporarily th
 
 ```text
 noctiluna-colourscheme/
-├── assets/                  Palette artwork
-├── browsers/                Browser themes
-├── desktop/                 Desktop application themes
-├── editors/                 Editor themes
-├── palette/                 Master colour definitions
-└── terminals/               Terminal themes
+├── assets/          Palette artwork
+├── browsers/        Browser themes
+├── desktop/         Desktop and application themes
+│   ├── gtk-3.0/
+│   ├── gtk-4.0/
+│   ├── icons/
+│   ├── kvantum/
+│   ├── labwc/
+│   ├── qt5ct/
+│   └── qt6ct/
+├── editors/         Editor themes
+├── icons/           Additional icon assets
+├── palette/         Master colour definitions
+├── screenshots/     Theme previews
+├── scripts/         Artwork generation
+└── terminals/       Terminal themes
 ```
+
+## Reproducible artwork
+
+The desktop icon collection and Kvantum theme are generated using Python scripts and the Noctiluna colour palette.
+
+```bash
+python3 scripts/generate-icons.py
+python3 scripts/generate-kvantum.py
+```
+
+The Kvantum generator requires the upstream KvFlatRed theme to be available on the system.
 
 ## Design philosophy
 
@@ -104,4 +187,10 @@ noctiluna-colourscheme/
 
 ## Licence
 
-Released under the MIT License. See [LICENSE](LICENSE).
+Original Noctiluna artwork and theme files are released under the MIT License. See [LICENSE](LICENSE).
+
+The Noctiluna Kvantum theme is derived from KvFlatRed by Tsu Jan and is licensed separately.
+
+See the accompanying [licence](desktop/kvantum/Noctiluna/COPYING) and [attribution](desktop/kvantum/Noctiluna/ATTRIBUTION.md).
+
+Papirus-Dark and other fallback icon themes remain separate projects under their respective licences.
