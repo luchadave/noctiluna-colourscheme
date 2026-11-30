@@ -387,15 +387,10 @@ text.shadow=0
 
 [ToolTip]
 inherits=GenericFrame
-frame.top=3
-frame.bottom=3
-frame.left=3
-frame.right=3
-interior=true
+frame=false
+interior=false
 text.shadow=0
-text.margin=0
-interior.element=tooltip
-frame.element=tooltip
+text.margin=4
 
 [StatusBar]
 inherits=GenericFrame

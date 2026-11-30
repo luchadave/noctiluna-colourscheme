@@ -207,6 +207,24 @@ ET.fromstring(svg)
 
 config = (SOURCE / "KvFlatRed.kvconfig").read_text()
 
+# Use solid, palette-based tooltips instead of inherited artwork.
+tooltip_start = config.index("[ToolTip]")
+tooltip_end = config.index("[StatusBar]", tooltip_start)
+
+config = (
+    config[:tooltip_start]
+    + """[ToolTip]
+inherits=GenericFrame
+frame=false
+interior=false
+text.shadow=0
+text.margin=4
+
+"""
+    + config[tooltip_end:]
+)
+
+
 general_colors = {
     "window.color": BG,
     "base.color": SURFACE,
