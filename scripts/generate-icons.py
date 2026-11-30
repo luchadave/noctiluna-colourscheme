@@ -1556,6 +1556,436 @@ for name, target in fedora_mime_aliases.items():
     generated.append(destination)
 
 
+# Device icons
+
+device_icons = {
+    "drive-harddisk": (CYAN, """
+        <rect x="5" y="7" width="38" height="34" rx="5"/>
+        <circle cx="24" cy="21" r="10"/>
+        <circle cx="24" cy="21" r="2.5"/>
+        <path d="M7 34H41M11 37H15M19 37H23"/>
+    """),
+
+    "drive-removable-media-usb": (AMBER, """
+        <rect x="13" y="15" width="22" height="29" rx="4"/>
+        <path d="M17 15V4H31V15
+                 M21 8V11M27 8V11M20 36H28"/>
+    """),
+
+    "media-flash-sd-mmc": (PURPLE, """
+        <path d="M13 3H35V44H9V12Z
+                 M17 4V16M23 4V16M29 4V16
+                 M15 35H29"/>
+    """),
+
+    "media-optical": (CYAN, """
+        <circle cx="24" cy="24" r="19"/>
+        <circle cx="24" cy="24" r="5"/>
+        <path d="M10 10L19 19M29 29L38 38"/>
+    """),
+
+    "drive-optical": (CYAN, """
+        <rect x="4" y="12" width="40" height="25" rx="4"/>
+        <path d="M9 19H39M9 30H30M35 30H39"/>
+    """),
+
+    "drive-harddisk-solidstate": (CYAN, """
+        <rect x="5" y="7" width="38" height="34" rx="5"/>
+        <rect x="11" y="13" width="26" height="19" rx="2"/>
+        <path d="M15 17H21V27H15Z
+                 M27 17H33V27H27Z
+                 M12 37H15M19 37H22M26 37H29"/>
+    """),
+
+    "input-keyboard": (FG, """
+        <rect x="3" y="10" width="42" height="28" rx="4"/>
+        <path d="M9 17H11M16 17H18M23 17H25
+                 M30 17H32M37 17H39
+                 M9 23H11M16 23H18M23 23H25
+                 M30 23H32M37 23H39
+                 M9 29H11M16 29H18M23 29H25
+                 M30 29H32M37 29H39
+                 M15 34H33"/>
+    """),
+
+    "input-mouse": (FG, """
+        <rect x="12" y="3" width="24" height="42" rx="12"/>
+        <path d="M12 19H36M24 3V19M24 8V13"/>
+    """),
+
+    "input-gaming": (PURPLE, """
+        <path d="M15 12H33Q39 12 41 21L45 34
+                 Q46 42 38 39L30 30H18L10 39
+                 Q2 42 3 34L7 21Q9 12 15 12Z
+                 M15 18V28M10 23H20"/>
+        <circle cx="33" cy="20" r="2"/>
+        <circle cx="38" cy="26" r="2"/>
+    """),
+
+    "audio-headphones": (PURPLE, """
+        <path d="M7 27V21A17 17 0 0 1 41 21V27"/>
+        <rect x="5" y="24" width="9" height="17" rx="3"/>
+        <rect x="34" y="24" width="9" height="17" rx="3"/>
+    """),
+
+    "audio-headset": (PURPLE, """
+        <path d="M7 27V21A17 17 0 0 1 41 21V27"/>
+        <rect x="5" y="24" width="9" height="14" rx="3"/>
+        <rect x="34" y="24" width="9" height="14" rx="3"/>
+        <path d="M38 38V42H25"/>
+        <rect x="20" y="39" width="7" height="6" rx="2"/>
+    """),
+
+    "audio-speakers": (CYAN, """
+        <rect x="10" y="3" width="28" height="42" rx="4"/>
+        <circle cx="24" cy="14" r="5"/>
+        <circle cx="24" cy="32" r="9"/>
+        <circle cx="24" cy="32" r="3"/>
+    """),
+
+    "audio-input-microphone": (CYAN, """
+        <rect x="17" y="3" width="14" height="28" rx="7"/>
+        <path d="M10 22V25A14 14 0 0 0 38 25V22
+                 M24 39V45M16 45H32"/>
+    """),
+
+    "camera-photo": (AMBER, """
+        <path d="M4 15H14L18 8H30L34 15H44V39H4Z"/>
+        <circle cx="24" cy="26" r="9"/>
+        <circle cx="38" cy="20" r="1"/>
+    """),
+
+    "camera-web": (AMBER, """
+        <circle cx="24" cy="20" r="16"/>
+        <circle cx="24" cy="20" r="8"/>
+        <path d="M24 36V43M14 43H34"/>
+    """),
+
+    "scanner": (PURPLE, """
+        <path d="M5 23L13 6H36L43 23V39H5Z
+                 M5 23H43M13 13H35L38 20H10Z
+                 M11 32H17M22 32H28"/>
+    """),
+
+    "printer": (MUTED, """
+        <rect x="4" y="14" width="40" height="23" rx="3"/>
+        <path d="M12 14V3H36V14
+                 M12 28H36V45H12Z
+                 M17 34H31M17 39H31
+                 M34 21H38"/>
+    """),
+
+    "video-display": (CYAN, """
+        <rect x="3" y="5" width="42" height="29" rx="3"/>
+        <path d="M24 34V43M14 43H34"/>
+    """),
+
+    "battery": (GREEN, """
+        <rect x="4" y="12" width="36" height="24" rx="3"/>
+        <path d="M40 19H44V29H40
+                 M10 18H18V30H10Z
+                 M22 18H34V30H22Z"/>
+    """),
+
+    "network-wireless": (CYAN, """
+        <path d="M3 15Q24 -2 45 15
+                 M10 23Q24 11 38 23
+                 M17 31Q24 25 31 31"/>
+        <circle cx="24" cy="39" r="2"/>
+    """),
+
+    "network-wired": (CYAN, """
+        <rect x="15" y="3" width="18" height="15" rx="2"/>
+        <rect x="3" y="32" width="18" height="13" rx="2"/>
+        <rect x="27" y="32" width="18" height="13" rx="2"/>
+        <path d="M24 18V25M12 32V25H36V32"/>
+    """),
+}
+
+for name, (color, glyph) in device_icons.items():
+    outline_icon("devices", name, glyph, color)
+
+
+# Device compatibility aliases
+
+device_aliases = {
+    "drive-harddisk-system": "drive-harddisk",
+    "drive-harddisk-usb": "drive-removable-media-usb",
+    "drive-removable-media": "drive-removable-media-usb",
+    "media-flash": "media-flash-sd-mmc",
+    "media-flash-usb": "drive-removable-media-usb",
+    "media-optical-cd": "media-optical",
+    "media-optical-dvd": "media-optical",
+    "media-optical-bd": "media-optical",
+    "input-keyboard-usb": "input-keyboard",
+    "input-mouse-usb": "input-mouse",
+    "input-touchpad": "input-mouse",
+    "audio-card": "audio-speakers",
+    "multimedia-player": "audio-headphones",
+    "camera-video": "camera-web",
+    "printer-network": "printer",
+    "network-wireless-router": "network-wireless",
+    "network-ethernet": "network-wired",
+}
+
+for name, target in device_aliases.items():
+    source = OUTPUT / "devices" / f"{target}.svg"
+    destination = OUTPUT / "devices" / f"{name}.svg"
+
+    if destination in generated:
+        raise RuntimeError(f"Duplicate icon: {name}")
+
+    destination.write_text(source.read_text())
+    generated.append(destination)
+
+
+# System status icons
+
+def status_icon(name, glyph, color=FG):
+    artwork = f"""
+  <g fill="none"
+     stroke="{color}"
+     stroke-width="1.8"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    {glyph}
+  </g>"""
+
+    write_icon("status", name, 24, artwork)
+    write_icon("status", name + "-symbolic", 24, artwork)
+
+
+# Battery levels and charging states
+
+battery_outline = (
+    '<rect x="2" y="6" width="18" height="12" rx="2"/>'
+    '<path d="M22 10V14"/>'
+)
+
+for level in range(0, 101, 10):
+    color = RED if level <= 10 else AMBER if level <= 20 else FG
+
+    charge = ""
+    if level:
+        charge = (
+            f'<rect x="5" y="9" width="{12 * level / 100:g}" '
+            'height="6" rx="0.7" fill="currentColor" stroke="none"/>'
+        )
+        charge = charge.replace("currentColor", color)
+
+    status_icon(
+        f"battery-level-{level}",
+        battery_outline + charge,
+        color,
+    )
+
+    status_icon(
+        f"battery-level-{level}-charging",
+        battery_outline +
+        '<path d="M12 8L8 13H12L10 16L15 11H11Z"/>',
+        GREEN,
+    )
+
+
+# Wireless signal strengths
+
+wifi_arcs = [
+    '<circle cx="12" cy="19" r="1"/>',
+    '<path d="M9 15Q12 12 15 15"/>',
+    '<path d="M6 11Q12 5 18 11"/>',
+    '<path d="M2 7Q12 -1 22 7"/>',
+]
+
+for name, strength in (
+    ("none", 1),
+    ("weak", 2),
+    ("ok", 3),
+    ("good", 4),
+    ("excellent", 4),
+):
+    status_icon(
+        "network-wireless-signal-" + name,
+        "".join(wifi_arcs[:strength]),
+        MUTED if strength == 1 else FG,
+    )
+
+
+# Network, audio and general status artwork
+
+status_icons = {
+    "network-wireless-offline": (MUTED,
+        '<path d="M2 7Q12 -1 22 7M6 11Q12 5 18 11'
+        'M9 15Q12 12 15 15M3 3L21 21"/>'),
+
+    "network-wired": (FG,
+        '<rect x="7" y="2" width="10" height="8" rx="1"/>'
+        '<path d="M12 10V15M4 19V15H20V19"/>'
+        '<rect x="1" y="19" width="6" height="3" rx="1"/>'
+        '<rect x="17" y="19" width="6" height="3" rx="1"/>'),
+
+    "network-vpn": (GREEN,
+        '<rect x="5" y="10" width="14" height="12" rx="2"/>'
+        '<path d="M8 10V6A4 4 0 0 1 16 6V10M12 15V18"/>'),
+
+    "bluetooth-active": (CYAN,
+        '<path d="M12 2V22L19 16L5 6'
+        'M12 2L19 8L5 18"/>'),
+
+    "bluetooth-disabled": (MUTED,
+        '<path d="M12 2V22L19 16L5 6'
+        'M12 2L19 8L5 18M3 3L21 21"/>'),
+
+    "audio-volume-muted": (MUTED,
+        '<path d="M3 9H7L13 4V20L7 15H3Z'
+        'M17 9L22 15M22 9L17 15"/>'),
+
+    "audio-input-microphone": (FG,
+        '<rect x="9" y="2" width="6" height="13" rx="3"/>'
+        '<path d="M5 10V12A7 7 0 0 0 19 12V10'
+        'M12 19V22M8 22H16"/>'),
+
+    "microphone-sensitivity-muted": (MUTED,
+        '<rect x="9" y="2" width="6" height="13" rx="3"/>'
+        '<path d="M5 10V12A7 7 0 0 0 19 12V10'
+        'M12 19V22M8 22H16M2 2L22 22"/>'),
+
+    "notification": (FG,
+        '<path d="M5 17H19L17 13V8A5 5 0 0 0 7 8V13Z'
+        'M10 21H14"/>'),
+
+    "notifications-disabled": (MUTED,
+        '<path d="M5 17H19L17 13V8A5 5 0 0 0 7 8V13Z'
+        'M10 21H14M2 2L22 22"/>'),
+
+    "dialog-information": (CYAN,
+        '<circle cx="12" cy="12" r="10"/>'
+        '<path d="M12 11V18"/>'
+        '<circle cx="12" cy="6" r="0.7"/>'),
+
+    "dialog-warning": (AMBER,
+        '<path d="M12 2L23 21H1Z'
+        'M12 8V14"/>'
+        '<circle cx="12" cy="17.5" r="0.7"/>'),
+
+    "dialog-error": (RED,
+        '<circle cx="12" cy="12" r="10"/>'
+        '<path d="M7 7L17 17M17 7L7 17"/>'),
+
+    "dialog-question": (PURPLE,
+        '<circle cx="12" cy="12" r="10"/>'
+        '<path d="M8 8A4 4 0 1 1 14 12Q12 13 12 16"/>'
+        '<circle cx="12" cy="19" r="0.7"/>'),
+
+    "security-medium": (AMBER,
+        '<path d="M12 2L21 6V12Q21 18 12 22'
+        'Q3 18 3 12V6ZM12 7V13"/>'
+        '<circle cx="12" cy="17" r="0.7"/>'),
+
+    "security-low": (RED,
+        '<path d="M12 2L21 6V12Q21 18 12 22'
+        'Q3 18 3 12V6ZM8 9L16 17M16 9L8 17"/>'),
+
+    "changes-prevent": (FG,
+        '<rect x="5" y="10" width="14" height="12" rx="2"/>'
+        '<path d="M8 10V6A4 4 0 0 1 16 6V10M12 15V18"/>'),
+
+    "changes-allow": (FG,
+        '<rect x="5" y="10" width="14" height="12" rx="2"/>'
+        '<path d="M8 10V6A4 4 0 0 1 16 6M12 15V18"/>'),
+}
+
+for name, (color, glyph) in status_icons.items():
+    status_icon(name, glyph, color)
+
+
+# Volume levels
+
+speaker = '<path d="M3 9H7L13 4V20L7 15H3Z"/>'
+
+volume_waves = [
+    '<path d="M16 9Q20 12 16 15"/>',
+    '<path d="M18 5Q25 12 18 19"/>',
+]
+
+for name, waves in (
+    ("low", 0),
+    ("medium", 1),
+    ("high", 2),
+):
+    status_icon(
+        "audio-volume-" + name,
+        speaker + "".join(volume_waves[:waves]),
+    )
+
+
+# Session and power actions
+
+session_actions = {
+    "system-shutdown":
+        '<path d="M12 2V12M6 5A9 9 0 1 0 18 5"/>',
+
+    "system-reboot":
+        '<path d="M20 10A8 8 0 1 0 19 17M20 4V10H14"/>',
+
+    "system-suspend":
+        '<path d="M19 16A9 9 0 0 1 8 3'
+        'A9 9 0 1 0 19 16Z"/>',
+
+    "system-log-out":
+        '<path d="M11 3H3V21H11M14 7L21 12'
+        'L14 17M8 12H21"/>',
+
+    "system-lock-screen":
+        '<rect x="5" y="10" width="14" height="12" rx="2"/>'
+        '<path d="M8 10V6A4 4 0 0 1 16 6V10M12 15V18"/>',
+
+    "media-eject":
+        '<path d="M4 15L12 4L20 15ZM4 20H20"/>',
+}
+
+for name, glyph in session_actions.items():
+    action_icon(name, glyph)
+
+
+# Status compatibility aliases
+
+status_aliases = {
+    "battery-empty": "battery-level-0",
+    "battery-caution": "battery-level-10",
+    "battery-low": "battery-level-20",
+    "battery-good": "battery-level-60",
+    "battery-full": "battery-level-100",
+    "battery-full-charged": "battery-level-100",
+    "battery-empty-charging": "battery-level-0-charging",
+    "battery-low-charging": "battery-level-20-charging",
+    "battery-good-charging": "battery-level-60-charging",
+    "battery-full-charging": "battery-level-100-charging",
+    "network-wireless-connected": "network-wireless-signal-excellent",
+    "network-wireless-disabled": "network-wireless-offline",
+    "network-wireless-disconnected": "network-wireless-offline",
+    "network-offline": "network-wireless-offline",
+    "network-wired-disconnected": "network-wireless-offline",
+    "bluetooth": "bluetooth-active",
+    "audio-volume-off": "audio-volume-muted",
+    "microphone-sensitivity-high": "audio-input-microphone",
+    "microphone-sensitivity-medium": "audio-input-microphone",
+    "microphone-sensitivity-low": "audio-input-microphone",
+    "notification-new": "notification",
+    "notification-disabled": "notifications-disabled",
+}
+
+for name, target in status_aliases.items():
+    for suffix in ("", "-symbolic"):
+        source = OUTPUT / "status" / f"{target}{suffix}.svg"
+        destination = OUTPUT / "status" / f"{name}{suffix}.svg"
+
+        if destination in generated:
+            raise RuntimeError(f"Duplicate icon: {name}{suffix}")
+
+        destination.write_text(source.read_text())
+        generated.append(destination)
+
+
 print(f"Generated {len(generated)} Noctiluna icons.")
 
 for path in sorted(generated):

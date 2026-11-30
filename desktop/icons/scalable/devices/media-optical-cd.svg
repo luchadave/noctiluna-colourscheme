@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="48" height="48"
+     viewBox="0 0 48 48">
+  <!-- Noctiluna original artwork; MIT licence -->
+
+  <g fill="none"
+     stroke="#67e8f9"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    
+        <circle cx="24" cy="24" r="19"/>
+        <circle cx="24" cy="24" r="5"/>
+        <path d="M10 10L19 19M29 29L38 38"/>
+    
+  </g>
+</svg>
