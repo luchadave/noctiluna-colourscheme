@@ -785,6 +785,777 @@ app_icon("application-default-icon", MUTED, """
 """)
 
 
+# Toolbar and symbolic action icons
+
+def action_icon(name, glyph):
+    artwork = f"""
+  <g fill="none"
+     stroke="{FG}"
+     stroke-width="1.8"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    {glyph}
+  </g>"""
+
+    write_icon("actions", name, 24, artwork)
+    write_icon("actions", name + "-symbolic", 24, artwork)
+
+
+actions = {
+    # Navigation
+    "go-previous":
+        '<path d="M11 5L4 12L11 19M4 12H20"/>',
+
+    "go-next":
+        '<path d="M13 5L20 12L13 19M4 12H20"/>',
+
+    "go-up":
+        '<path d="M5 11L12 4L19 11M12 4V20"/>',
+
+    "go-down":
+        '<path d="M5 13L12 20L19 13M12 4V20"/>',
+
+    "view-refresh":
+        '<path d="M20 10A8 8 0 1 0 19 17M20 4V10H14"/>',
+
+    "go-home":
+        '<path d="M3 11L12 3L21 11M6 9V21H18V9M10 21V14H14V21"/>',
+
+    "edit-find":
+        '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/>',
+
+    "window-close":
+        '<path d="M5 5L19 19M19 5L5 19"/>',
+
+    # File management
+    "document-open":
+        '<path d="M3 7V4H10L13 7H21V20H3Z"/>',
+
+    "folder-new":
+        '<path d="M3 7V4H10L13 7H21V20H3ZM12 10V17M8.5 13.5H15.5"/>',
+
+    "document-new":
+        '<path d="M5 3H14L19 8V21H5ZM14 3V8H19M12 11V18M8.5 14.5H15.5"/>',
+
+    "document-properties":
+        '<path d="M5 3H14L19 8V21H5ZM14 3V8H19M9 12H15M9 16H15"/>',
+
+    "edit-delete":
+        '<path d="M4 6H20M7 6L8 21H16L17 6M9 6V3H15V6M10 10V17M14 10V17"/>',
+
+    "document-save":
+        '<path d="M4 3H17L21 7V21H4ZM8 3V10H16V3M8 21V14H17V21"/>',
+
+    "document-save-as":
+        '<path d="M4 3H16L20 7V21H4ZM8 3V10H15V3M8 21V15H15M17 13V19M14 16H20"/>',
+
+    "document-send":
+        '<path d="M3 4L21 12L3 20L7 12ZM7 12H21"/>',
+
+    # Editing
+    "edit-cut":
+        '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8L21 20M8 16L21 4"/>',
+
+    "edit-copy":
+        '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3V16H5"/>',
+
+    "edit-paste":
+        '<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="5" rx="1"/>',
+
+    "edit-undo":
+        '<path d="M9 4L3 10L9 16M3 10H15A6 6 0 0 1 15 22"/>',
+
+    "edit-redo":
+        '<path d="M15 4L21 10L15 16M21 10H9A6 6 0 0 0 9 22"/>',
+
+    "dialog-ok":
+        '<path d="M4 12L9 17L20 6"/>',
+
+    "list-add":
+        '<path d="M12 4V20M4 12H20"/>',
+
+    "list-remove":
+        '<path d="M4 12H20"/>',
+
+    # View controls
+    "view-grid":
+        '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+
+    "view-list":
+        '<path d="M8 5H21M8 12H21M8 19H21M3 5H4M3 12H4M3 19H4"/>',
+
+    "view-list-details":
+        '<path d="M3 4H21V20H3ZM3 9H21M3 14H21M9 4V20"/>',
+
+    "view-preview":
+        '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M4 19L10 12L14 16L17 11L21 15"/>',
+
+    "zoom-in":
+        '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21M10 7V13M7 10H13"/>',
+
+    "zoom-out":
+        '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21M7 10H13"/>',
+
+    "view-fullscreen":
+        '<path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>',
+
+    "view-restore":
+        '<path d="M3 3L9 9M9 3V9H3M21 3L15 9M15 3V9H21M3 21L9 15M3 15H9V21M21 21L15 15M21 15H15V21"/>',
+}
+
+for name, glyph in actions.items():
+    action_icon(name, glyph)
+
+
+# Additional file manager actions
+
+extra_actions = {
+    "document-open-recent":
+        '<path d="M3 7V4H10L13 7H21V20H3Z"/><circle cx="13" cy="13" r="4.5"/><path d="M13 10V13L15 15"/>',
+
+    "edit-clear":
+        '<path d="M3 14L13 4L21 12L12 21H9ZM8 9L17 18M12 21H21"/>',
+
+    "edit-rename":
+        '<path d="M3 5H21V19H3ZM12 5V19M9 5H15M9 19H15"/>',
+
+    "edit-select-all":
+        '<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><path d="M7 12L10 15L17 8"/>',
+
+    "go-jump":
+        '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+
+    "view-sort-ascending":
+        '<path d="M6 20V4M2 8L6 4L10 8M13 6H17M13 12H19M13 18H22"/>',
+
+    "view-sort-descending":
+        '<path d="M6 4V20M2 16L6 20L10 16M13 6H22M13 12H19M13 18H17"/>',
+}
+
+for name, glyph in extra_actions.items():
+    action_icon(name, glyph)
+
+
+# File manager compatibility aliases
+
+for name, target in (
+    ("view-list-icons", "view-grid"),
+    ("view-list-text", "view-list"),
+):
+    for suffix in ("", "-symbolic"):
+        source = OUTPUT / "actions" / f"{target}{suffix}.svg"
+        destination = OUTPUT / "actions" / f"{name}{suffix}.svg"
+        destination.write_text(source.read_text())
+        generated.append(destination)
+
+
+# Remote folder compatibility
+
+source = OUTPUT / "places/folder-network.svg"
+destination = OUTPUT / "places/folder-remote.svg"
+destination.write_text(source.read_text())
+generated.append(destination)
+
+
+# MIME type icons — Documents and source code
+
+def mime_icon(name, color, glyph):
+    artwork = f"""
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 3H29L41 15V45H7Z"
+          fill="{SURFACE}"
+          stroke="{color}"
+          stroke-width="1.8"/>
+    <path d="M29 3V15H41"
+          fill="none"
+          stroke="{color}"
+          stroke-width="1.8"/>
+    <g fill="none"
+       stroke="{color}"
+       stroke-width="1.8">
+      {glyph}
+    </g>
+  </g>"""
+
+    write_icon("mimetypes", name, 48, artwork)
+
+
+mime_icon("text-plain", MUTED, """
+<path d="M13 21H35M13 27H35M13 33H35M13 39H28"/>
+""")
+
+mime_icon("text-markdown", CYAN, """
+<path d="M12 34V22L18 28L24 22V34
+         M32 22V34M27 29L32 34L37 29"/>
+""")
+
+mime_icon("text-x-python", GREEN, """
+<path d="M14 37V21H21Q29 21 29 27
+         Q29 32 21 32H14
+         M30 21L35 29L40 21
+         M35 29V37"/>
+""")
+
+mime_icon("application-javascript", AMBER, """
+<path d="M22 21V33Q22 39 16 37
+         L12 34
+         M36 23Q27 18 27 26
+         Q27 29 32 29
+         Q40 29 36 35
+         Q32 40 26 35"/>
+""")
+
+mime_icon("application-typescript", CYAN, """
+<path d="M11 21H25M18 21V37
+         M36 23Q27 18 27 26
+         Q27 29 32 29
+         Q40 29 36 35
+         Q32 40 26 35"/>
+""")
+
+mime_icon("application-json", PURPLE, """
+<path d="M19 20Q14 20 14 25V27L10 29
+         L14 31V33Q14 38 19 38
+         M29 20Q34 20 34 25V27L38 29
+         L34 31V33Q34 38 29 38"/>
+""")
+
+mime_icon("text-html", RED, """
+<path d="M18 22L11 29L18 36
+         M30 22L37 29L30 36
+         M27 20L21 38"/>
+""")
+
+mime_icon("text-css", CYAN, """
+<path d="M15 22H36L32 37L24 40
+         L16 37L15 32
+         M17 27H31L29 33H20"/>
+""")
+
+mime_icon("application-yaml", PURPLE, """
+<path d="M12 21L19 29L26 21M19 29V38
+         M28 38L33 21L38 38M30 32H36"/>
+""")
+
+mime_icon("application-x-shellscript", GREEN, """
+<path d="M13 22L21 29L13 36M25 36H36"/>
+""")
+
+mime_icon("application-pdf", RED, """
+<path d="M14 37Q26 19 26 22
+         Q22 33 36 33
+         Q40 29 31 30
+         Q15 32 14 37Z"/>
+""")
+
+mime_icon("application-x-rpm", AMBER, """
+<path d="M12 23L24 18L36 23V35
+         L24 41L12 35Z
+         M12 23L24 29L36 23
+         M24 29V41M18 21L30 26"/>
+""")
+
+mime_icon("application-zip", PURPLE, """
+<path d="M21 18V31H27V18
+         M21 22H27M21 27H27
+         M21 31V38H27V31"/>
+""")
+
+mime_icon("image-svg+xml", PINK, """
+<path d="M13 36Q13 19 35 22
+         M13 36L35 22"/>
+<circle cx="13" cy="36" r="2.5"/>
+<circle cx="35" cy="22" r="2.5"/>
+<circle cx="24" cy="29" r="2.5"/>
+""")
+
+
+# MIME type compatibility aliases
+
+mime_aliases = {
+    "text-x-generic": "text-plain",
+    "text-x-markdown": "text-markdown",
+    "application-x-python": "text-x-python",
+    "application-x-javascript": "application-javascript",
+    "text-javascript": "application-javascript",
+    "text-typescript": "application-typescript",
+    "text-x-typescript": "application-typescript",
+    "text-x-json": "application-json",
+    "text-x-yaml": "application-yaml",
+    "text-yaml": "application-yaml",
+    "text-x-shellscript": "application-x-shellscript",
+    "application-x-source-rpm": "application-x-rpm",
+    "application-x-tar": "application-zip",
+    "application-gzip": "application-zip",
+    "application-x-compressed-tar": "application-zip",
+    "application-x-xz": "application-zip",
+    "application-x-xz-compressed-tar": "application-zip",
+    "application-x-7z-compressed": "application-zip",
+    "application-vnd.rar": "application-zip",
+    "application-x-rar": "application-zip",
+    "application-x-archive": "application-zip",
+    "application-zstd": "application-zip",
+    "application-x-zstd-compressed-tar": "application-zip",
+}
+
+for name, target in mime_aliases.items():
+    source = OUTPUT / "mimetypes" / f"{target}.svg"
+    destination = OUTPUT / "mimetypes" / f"{name}.svg"
+    destination.write_text(source.read_text())
+    generated.append(destination)
+
+
+# MIME types — Office documents
+
+mime_icon("application-msword", CYAN, """
+<path d="M13 21H35M13 27H35
+         M13 33H35M13 39H28"/>
+""")
+
+mime_icon("application-vnd.ms-excel", GREEN, """
+<rect x="13" y="20" width="22" height="19"/>
+<path d="M13 26H35M13 32H35
+         M20 20V39M28 20V39"/>
+""")
+
+mime_icon("application-vnd.ms-powerpoint", AMBER, """
+<rect x="12" y="20" width="24" height="16"/>
+<path d="M24 36V41M18 41H30
+         M16 32L22 25L27 29L32 23"/>
+""")
+
+mime_icon("application-vnd.oasis.opendocument-graphics", PINK, """
+<circle cx="19" cy="26" r="6"/>
+<rect x="24" y="29" width="12" height="12" rx="1"/>
+""")
+
+mime_icon("application-vnd.oasis.opendocument-database", PURPLE, """
+<ellipse cx="24" cy="22" rx="11" ry="4"/>
+<path d="M13 22V37
+         A11 4 0 0 0 35 37V22
+         M13 29A11 4 0 0 0 35 29"/>
+""")
+
+mime_icon("application-vnd.oasis.opendocument-formula", PURPLE, """
+<path d="M33 20H15L25 30L15 40H33"/>
+""")
+
+
+# MIME types — Multimedia
+
+mime_icon("image-x-generic", PINK, """
+<rect x="12" y="19" width="24" height="21" rx="2"/>
+<circle cx="19" cy="25" r="2.5"/>
+<path d="M13 38L21 30L26 35L31 28L36 33"/>
+""")
+
+mime_icon("audio-x-generic", PURPLE, """
+<path d="M21 35V21L33 18V31
+         M21 26L33 23"/>
+<ellipse cx="17" cy="35" rx="4" ry="3"/>
+<ellipse cx="29" cy="31" rx="4" ry="3"/>
+""")
+
+mime_icon("video-x-generic", RED, """
+<rect x="12" y="20" width="24" height="20" rx="2"/>
+<path d="M21 25L30 30L21 35Z"/>
+""")
+
+mime_icon("application-x-krita", AMBER, """
+<path d="M13 22L24 17L35 22L24 27Z
+         M13 29L24 34L35 29
+         M13 36L24 41L35 36"/>
+""")
+
+mime_icon("font-x-generic", CYAN, """
+<path d="M12 40L21 19L30 40
+         M15 33H27
+         M31 39L35 30L39 39
+         M33 35H37"/>
+""")
+
+
+# Office and multimedia compatibility aliases
+
+format_groups = {
+    "application-msword": [
+        "application-vnd.ms-word",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.template",
+        "application-vnd.ms-word.document.macroenabled.12",
+        "application-vnd.oasis.opendocument.text",
+        "application-vnd.oasis.opendocument.text-template",
+        "application-vnd.oasis.opendocument.text-master",
+        "application-rtf",
+        "text-rtf",
+        "libreoffice-oasis-text",
+    ],
+
+    "application-vnd.ms-excel": [
+        "application-msexcel",
+        "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application-vnd.openxmlformats-officedocument.spreadsheetml.template",
+        "application-vnd.ms-excel.sheet.macroenabled.12",
+        "application-vnd.ms-excel.sheet.binary.macroenabled.12",
+        "application-vnd.oasis.opendocument.spreadsheet",
+        "application-vnd.oasis.opendocument.spreadsheet-template",
+        "text-csv",
+        "text-tab-separated-values",
+        "libreoffice-oasis-spreadsheet",
+    ],
+
+    "application-vnd.ms-powerpoint": [
+        "application-mspowerpoint",
+        "application-vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application-vnd.openxmlformats-officedocument.presentationml.slideshow",
+        "application-vnd.openxmlformats-officedocument.presentationml.template",
+        "application-vnd.ms-powerpoint.presentation.macroenabled.12",
+        "application-vnd.oasis.opendocument.presentation",
+        "application-vnd.oasis.opendocument.presentation-template",
+        "libreoffice-oasis-presentation",
+    ],
+
+    "application-vnd.oasis.opendocument-graphics": [
+        "application-vnd.oasis.opendocument.graphics",
+        "application-vnd.oasis.opendocument.graphics-template",
+    ],
+
+    "application-vnd.oasis.opendocument-database": [
+        "application-vnd.oasis.opendocument.database",
+        "application-vnd.ms-access",
+        "application-x-msaccess",
+        "application-x-ms-access",
+        "application-vnd.sqlite3",
+        "application-x-sqlite3",
+        "application-x-sqlite2",
+        "application-sql",
+        "text-x-sql",
+    ],
+
+    "application-vnd.oasis.opendocument-formula": [
+        "application-vnd.oasis.opendocument.formula",
+        "application-vnd.oasis.opendocument.formula-template",
+    ],
+
+    "image-x-generic": [
+        "image-jpeg",
+        "image-png",
+        "image-gif",
+        "image-webp",
+        "image-avif",
+        "image-bmp",
+        "image-x-ms-bmp",
+        "image-tiff",
+        "image-heic",
+        "image-heif",
+        "image-x-icon",
+        "image-vnd.microsoft.icon",
+        "image-x-canon-cr2",
+        "image-x-canon-cr3",
+        "image-x-nikon-nef",
+        "image-x-sony-arw",
+        "image-x-adobe-dng",
+        "image-x-fuji-raf",
+        "image-x-panasonic-rw2",
+    ],
+
+    "audio-x-generic": [
+        "audio-mpeg",
+        "audio-flac",
+        "audio-x-flac",
+        "audio-wav",
+        "audio-x-wav",
+        "audio-vnd.wave",
+        "audio-ogg",
+        "audio-opus",
+        "audio-aac",
+        "audio-mp4",
+        "audio-x-m4a",
+        "audio-x-ms-wma",
+        "audio-x-aiff",
+        "audio-webm",
+    ],
+
+    "video-x-generic": [
+        "video-mp4",
+        "video-x-matroska",
+        "video-x-msvideo",
+        "video-quicktime",
+        "video-webm",
+        "video-mpeg",
+        "video-x-ms-wmv",
+        "video-x-m4v",
+        "video-x-flv",
+        "video-mp2t",
+        "video-ogg",
+    ],
+
+    "application-x-krita": [
+        "application-x-kra",
+        "image-vnd.adobe.photoshop",
+        "image-x-psd",
+        "image-x-xcf",
+        "image-openraster",
+    ],
+
+    "font-x-generic": [
+        "font-otf",
+        "font-ttf",
+        "font-woff",
+        "font-woff2",
+        "font-collection",
+        "application-x-font-otf",
+        "application-x-font-ttf",
+        "application-x-font-type1",
+        "application-font-woff",
+        "application-x-font-woff",
+        "application-x-font-woff2",
+    ],
+}
+
+for target, names in format_groups.items():
+    source = OUTPUT / "mimetypes" / f"{target}.svg"
+
+    for name in names:
+        destination = OUTPUT / "mimetypes" / f"{name}.svg"
+
+        if destination.exists() and destination in generated:
+            raise RuntimeError(f"Duplicate icon: {name}")
+
+        destination.write_text(source.read_text())
+        generated.append(destination)
+
+
+# MIME types — Audiobooks and e-books
+
+mime_icon("audio-x-m4b", PURPLE, """
+<path d="M13 30V27
+         A11 11 0 0 1 35 27V30"/>
+<rect x="11" y="27" width="6" height="10" rx="2"/>
+<rect x="31" y="27" width="6" height="10" rx="2"/>
+<path d="M19 29L24 32L29 29V39
+         L24 42L19 39Z
+         M24 32V42"/>
+""")
+
+mime_icon("application-epub+zip", CYAN, """
+<path d="M12 22Q18 19 24 24
+         Q30 19 36 22V38
+         Q30 35 24 40
+         Q18 35 12 38Z
+         M24 24V40"/>
+""")
+
+
+# Dedicated audiobook folder
+
+folder("folder-audiobooks", PURPLE, """
+<path d="M14 29V25
+         A10 10 0 0 1 34 25V29"/>
+<rect x="12" y="26" width="6" height="10" rx="2"/>
+<rect x="30" y="26" width="6" height="10" rx="2"/>
+<path d="M19 28L24 31L29 28V37
+         L24 40L19 37Z
+         M24 31V40"/>
+""")
+
+
+# MIME types — Configuration and development
+
+mime_icon("text-x-config", MUTED, """
+<path d="M13 22H35M13 30H35M13 38H35"/>
+<path d="M19 19V25
+         M29 27V33
+         M23 35V41"
+      stroke-width="3"/>
+""")
+
+mime_icon("text-x-source", AMBER, """
+<path d="M18 22L11 29L18 36
+         M30 22L37 29L30 36
+         M27 20L21 38"/>
+""")
+
+
+# MIME types — Disk images and security
+
+mime_icon("application-x-cd-image", CYAN, """
+<circle cx="24" cy="30" r="11"/>
+<circle cx="24" cy="30" r="3"/>
+<path d="M16 22L20 26
+         M28 34L32 38"/>
+""")
+
+mime_icon("application-certificate", GREEN, """
+<path d="M24 18L35 23V31
+         Q35 37 24 42
+         Q13 37 13 31V23Z
+         M18 29L22 33L30 25"/>
+""")
+
+
+# MIME types — Subtitles and unknown files
+
+mime_icon("application-x-subrip", RED, """
+<rect x="11" y="20" width="26" height="20" rx="2"/>
+<path d="M15 29H22M26 29H33
+         M15 35H26M30 35H33"/>
+""")
+
+mime_icon("application-octet-stream", MUTED, """
+<path d="M18 24
+         A6 6 0 1 1 27 29
+         Q24 31 24 34"/>
+<circle cx="24" cy="39" r="1"/>
+""")
+
+
+# Additional MIME compatibility aliases
+
+additional_formats = {
+    "audio-x-m4b": [
+        "audio-m4b",
+        "audio-audiobook",
+        "audio-vnd.audible.aax",
+        "audio-x-pn-audibleaudio",
+    ],
+
+    "application-epub+zip": [
+        "application-x-mobipocket-ebook",
+        "application-vnd.amazon.ebook",
+        "application-vnd.amazon.mobi8-ebook",
+        "application-x-fictionbook+xml",
+        "application-x-fictionbook",
+        "application-x-mobi8-ebook",
+    ],
+
+    "text-x-config": [
+        "application-toml",
+        "text-x-toml",
+        "text-x-ini",
+        "text-x-log",
+        "application-x-desktop",
+        "text-x-systemd-unit",
+        "text-x-makefile",
+        "text-x-cmake",
+    ],
+
+    "text-x-source": [
+        "text-x-c",
+        "text-x-c++",
+        "text-x-csrc",
+        "text-x-chdr",
+        "text-x-c++src",
+        "text-x-c++hdr",
+        "text-x-rust",
+        "text-rust",
+        "text-x-go",
+        "text-x-java",
+        "text-x-ruby",
+        "application-x-ruby",
+        "application-x-perl",
+        "application-x-php",
+        "text-x-lua",
+        "application-xml",
+        "text-xml",
+        "application-rss+xml",
+        "text-x-opml+xml",
+        "text-x-patch",
+        "text-x-diff",
+    ],
+
+    "application-x-cd-image": [
+        "application-x-iso9660-image",
+        "application-x-iso",
+        "application-x-raw-disk-image",
+        "application-x-qemu-disk",
+        "application-x-vhd-disk",
+        "application-x-vmdk-disk",
+        "application-x-vdi-disk",
+    ],
+
+    "application-certificate": [
+        "application-x-x509-ca-cert",
+        "application-x-x509-user-cert",
+        "application-pkix-cert",
+        "application-x-pem-file",
+        "application-x-pem-key",
+        "application-pgp-keys",
+        "application-pgp-encrypted",
+        "application-pgp-signature",
+        "application-x-pkcs12",
+        "application-pkcs12",
+    ],
+
+    "application-x-subrip": [
+        "application-x-srt",
+        "text-vtt",
+        "text-x-ssa",
+        "text-x-ass",
+        "text-x-subviewer",
+    ],
+
+    "application-octet-stream": [
+        "application-x-generic",
+        "unknown",
+    ],
+
+    "application-x-rpm": [
+        "application-x-deb",
+        "application-vnd.debian.binary-package",
+        "application-vnd.appimage",
+        "application-x-iso9660-appimage",
+        "application-vnd.flatpak",
+    ],
+
+    "application-zip": [
+        "application-x-bzip",
+        "application-x-bzip2",
+        "application-x-bzip-compressed-tar",
+        "application-x-lzma",
+        "application-x-lzip",
+        "application-x-cpio",
+        "application-x-gzip",
+    ],
+}
+
+for target, names in additional_formats.items():
+    source = OUTPUT / "mimetypes" / f"{target}.svg"
+
+    for name in names:
+        destination = OUTPUT / "mimetypes" / f"{name}.svg"
+
+        if destination in generated:
+            raise RuntimeError(f"Duplicate icon: {name}")
+
+        destination.write_text(source.read_text())
+        generated.append(destination)
+
+
+# Fedora MIME compatibility aliases
+
+fedora_mime_aliases = {
+    "application-vnd.efi.iso":
+        "application-x-cd-image",
+
+    "application-vnd.oasis.opendocument.base":
+        "application-vnd.oasis.opendocument-database",
+
+    "application-vnd.sun.xml.base":
+        "application-vnd.oasis.opendocument-database",
+}
+
+for name, target in fedora_mime_aliases.items():
+    source = OUTPUT / "mimetypes" / f"{target}.svg"
+    destination = OUTPUT / "mimetypes" / f"{name}.svg"
+
+    if destination in generated:
+        raise RuntimeError(f"Duplicate icon: {name}")
+
+    destination.write_text(source.read_text())
+    generated.append(destination)
+
+
 print(f"Generated {len(generated)} Noctiluna icons.")
 
 for path in sorted(generated):
