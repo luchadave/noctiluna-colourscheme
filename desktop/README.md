@@ -14,6 +14,32 @@ Developed and tested on Fedora Linux with Labwc.
 
 Each component can be installed independently.
 
+## Fedora installation
+
+Noctiluna Desktop is available through Fedora Copr for Fedora 45
+and Rawhide.
+
+```bash
+sudo dnf copr enable x0darkpadr3/personal-apps
+sudo dnf install noctiluna-desktop
+```
+
+The metapackage installs both the desktop themes and icon collection.
+Individual components can also be installed separately:
+
+| Package | Description |
+|---|---|
+| `noctiluna-desktop` | Complete desktop collection |
+| `noctiluna-theme` | GTK3, GTK4, Qt5ct, Qt6ct, Kvantum and Labwc |
+| `noctiluna-icon-theme` | Noctiluna SVG icon collection |
+
+Theme activation remains manual. Installing the RPM packages does not
+modify personal desktop settings.
+
+Future updates are delivered through the standard Fedora update process.
+
+[View the Copr repository](https://copr.fedorainfracloud.org/coprs/x0darkpadr3/personal-apps/)
+
 ## Screenshots
 
 ### Desktop overview
