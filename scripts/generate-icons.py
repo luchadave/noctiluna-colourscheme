@@ -1986,6 +1986,15 @@ for name, target in status_aliases.items():
         generated.append(destination)
 
 
+# Backup folder
+
+folder("folder-backups", PURPLE, """
+<path d="M13 28A11 11 0 1 1 23 39
+         M13 19V28H22
+         M24 21V29L30 32"/>
+""")
+
+
 print(f"Generated {len(generated)} Noctiluna icons.")
 
 for path in sorted(generated):
