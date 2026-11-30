@@ -1995,6 +1995,21 @@ folder("folder-backups", PURPLE, """
 """)
 
 
+# iPhone connection launcher icons
+
+app_icon("iphone-connect", GREEN, """
+<rect x="14" y="14" width="20" height="36" rx="4"/>
+<path d="M21 19H27M21 45H27
+         M52 27H38M44 21L38 27L44 33"/>
+""")
+
+app_icon("iphone-disconnect", RED, """
+<rect x="14" y="14" width="20" height="36" rx="4"/>
+<path d="M21 19H27M21 45H27
+         M38 27H52M46 21L52 27L46 33"/>
+""")
+
+
 print(f"Generated {len(generated)} Noctiluna icons.")
 
 for path in sorted(generated):
